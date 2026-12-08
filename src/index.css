@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette by role */
+  --color-ink: #0F3040;    /* background */
+  --color-slate: #464858;  /* surface / inactive */
+  --color-clay: #A56F63;   /* accent: borders, shadows, large type */
+  --color-peach: #D99B7F;  /* text + primary action */
+  --font-display: "Archivo Black", Impact, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html { background: var(--color-ink); color: var(--color-peach); }
+  body { font-family: var(--font-mono); font-size: 16px; line-height: 1.5; min-height: 100dvh; }
+  :focus-visible { outline: 3px solid var(--color-peach); outline-offset: 3px; }
+  ::selection { background: var(--color-peach); color: var(--color-ink); }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 56px; padding: 0 24px;
+    font-family: var(--font-display); font-size: 20px; text-transform: uppercase; letter-spacing: .02em;
+    border: 3px solid var(--color-peach);
+    box-shadow: 4px 4px 0 0 var(--color-clay);
+    transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms;
+    cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 0 var(--color-clay); }
+  @media (hover: hover) {
+    .btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--color-clay); }
+    .btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 0 var(--color-clay); }
+  }
+  .btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .btn-primary { background: var(--color-peach); color: var(--color-ink); }
+  .btn-ghost { background: var(--color-ink); color: var(--color-peach); }
+
+  .panel { border: 3px solid var(--color-peach); background: var(--color-ink); }
+  .label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
